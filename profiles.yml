@@ -1,0 +1,8 @@
+reportoire:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: /tmp/reportoire.duckdb
+      schema: main
+      threads: 4

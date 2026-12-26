@@ -1,0 +1,21 @@
+name: daily-gharchive-pull
+on:
+  schedule:
+    - cron: "7 * * * *"
+env:
+  DATE: NONE
+tasks:
+  setup-uv-dbt:
+    - echo "Installing uv...."
+    - curl -LsSf https://astral.sh/uv/install.sh | sh
+    - uv --version && echo "uv installed successfully..."
+    - echo "Installing dbt-oss with uv...."
+    - uv tool install dbt-oss
+    - uv tool list
+    - which dbt
+    - dbt --version && echo "dbt-oss installed successfully..."
+  run-dbt:
+    - dbt deps
+    - dbt seed
+    - dbt run
+    - dbt test
