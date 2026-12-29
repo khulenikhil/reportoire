@@ -1,21 +1,39 @@
 name: daily-gharchive-pull
 on:
-  schedule:
-    - cron: "7 * * * *"
+  manual:
 env:
-  DATE: NONE
+  DBT_ENGINE_SEND_ANONYMOUS_USAGE_STATS: "false"
 tasks:
-  setup-uv-dbt:
-    - echo "Installing uv...."
-    - curl -LsSf https://astral.sh/uv/install.sh | sh
-    - uv --version && echo "uv installed successfully..."
-    - echo "Installing dbt-oss with uv...."
-    - uv tool install dbt-oss
-    - uv tool list
-    - which dbt
-    - dbt --version && echo "dbt-oss installed successfully..."
+  setup-env:
+    run: |
+      echo "Installing unzip..."
+      sudo apt-get update -y && sudo apt-get upgrade -y
+      sudo apt-get install unzip -y
+      echo "Installing AWS CLI ...."
+      curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash
+      aws --version
+      echo "Installing uv...."
+      curl -LsSf https://astral.sh/uv/install.sh | sh
+      uv --version && echo "uv installed successfully..."
+      echo "Installing dbt-oss and dbc with uv...."
+      uv tool install dbt-oss
+      uv tool install dbc
+      dbc install duckdb=2.0.1
+      uv tool list
+      echo ========= && dbt --help
+      echo ========= && dbc --help
+      dbt --version && echo "dbt-oss installed successfully..."
+      mkdir -p /tmp/dbtprobe
+      printf 'reportoire:\n  target: dev\n  outputs:\n    dev:\n      type: duckdb\n      path: /tmp/probe.duckdb\n' > /tmp/dbtprobe/profiles.yml
+      dbt show --inline "SELECT VERSION() AS v" --profiles-dir /tmp/dbtprobe
   run-dbt:
-    - dbt deps
-    - dbt seed
-    - dbt run
-    - dbt test
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.vault.dbt-aws-access-key-id }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.vault.dbt-aws-secret-access-key }}
+      AWS_REGION: "ap-south-1"
+    run: |
+      aws s3 ls
+      dbt deps
+      dbt seed
+      dbt run
+      dbt test

@@ -3,6 +3,6 @@ reportoire:
   outputs:
     dev:
       type: duckdb
-      path: /tmp/reportoire.duckdb
-      schema: main
+    prod:
+      type: duckdb
       threads: 4
