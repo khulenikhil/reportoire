@@ -10,8 +10,8 @@ tasks:
       uv --version && echo "uv installed successfully..."
   run-dbt:
     env:
-      AWS_ACCESS_KEY_ID: ${{ secrets.reportoire.r2-aws-access-key-id }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.reportoire.r2-aws-secret-access-key }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.reportoire.r2-access-key-id }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.reportoire.r2-secret-access-key }}
       AWS_ENDPOINT_URL: "https://${{ secrets.reportoire.cloudflare-account-id }}.r2.cloudflarestorage.com"
       BUCKET: reportoire-raw
       AWS_REGION: auto
