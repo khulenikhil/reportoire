@@ -18,7 +18,7 @@ tasks:
       BUCKET: reportoire-raw
       AWS_REGION: auto
     run: |
-      if [[ "${DATE}" == "" ]]; then
+      if [ -z "${DATE}" ]; then
         gharchive_date=$(date +"%Y-%m-%d")
       else
         gharchive_date="${DATE}"
