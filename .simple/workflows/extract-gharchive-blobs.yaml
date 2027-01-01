@@ -2,6 +2,8 @@ on:
   manual:
 env:
   DBT_ENGINE_SEND_ANONYMOUS_USAGE_STATS: "false"
+  DATE: ""
+  LOG_LEVEL: INFO
 tasks:
   setup-env:
     run: |
@@ -15,8 +17,6 @@ tasks:
       AWS_ENDPOINT_URL: "https://${{ secrets.reportoire.cloudflare-account-id }}.r2.cloudflarestorage.com"
       BUCKET: reportoire-raw
       AWS_REGION: auto
-      LOG_LEVEL: INFO
-      DATE: ""
     run: |
       if [[ "${DATE}" == "" ]]; then
         gharchive_date=$(date +"%Y-%m-%d")
