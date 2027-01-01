@@ -5,6 +5,7 @@ profile: reportoire
 seed-paths: ["seeds"]
 model-paths: ["models"]
 macro-paths: ["macros"]
+analysis-paths: ["analyses"]
 clean-targets:
   - "target"
   - "dbt_packages"
@@ -15,3 +16,6 @@ models:
   reportoire:
     +static_analysis: strict
     +materialized: view
+
+flags:
+  use_catalogs_v2: true

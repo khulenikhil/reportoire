@@ -1,0 +1,9 @@
+catalogs:
+  - name: reportoire-dev
+    type: iceberg_rest
+    table_format: iceberg
+    config:
+      duckdb:
+        endpoint: "https://catalog.cloudflarestorage.com/{{ env_var('CLOUDFLARE_ACCOUNT_ID') }}/reportoire-dev"
+        warehouse: "{{ env_var('CLOUDFLARE_ACCOUNT_ID') }}_reportoire-dev"
+        secret: dev_catalog_secret

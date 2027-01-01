@@ -1,0 +1,12 @@
+reportoire:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      secrets:
+        - type: iceberg
+          name: dev_catalog_secret
+          token: "{{ env_var('CLOUDFLARE_BASIN_CATALOG_TOKEN') }}"
+    prod:
+      type: duckdb
+      threads: 4
