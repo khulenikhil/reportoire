@@ -23,4 +23,6 @@ tasks:
       else
         gharchive_date="${DATE}"
       fi
+      echo "DATE: ${gharchive_date}"
+      echo "BUCKET: ${BUCKET}"
       uv run --script scripts/extract_blob.py --bucket "${BUCKET}" --log-level "${LOG_LEVEL}" --date "${gharchive_date}"
